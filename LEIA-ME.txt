@@ -1,0 +1,19 @@
+PAINEL NO RENDER (com senha)
+
+1) Suba esta pasta para um repositorio no GitHub (ou GitLab).
+2) No Render: New > Web Service > escolha o repositorio.
+   Runtime: Node | Build Command: (vazio ou "echo ok") | Start Command: node server.js
+   (ou use "Blueprint" - o render.yaml ja tem tudo)
+3) Em Environment, crie as variaveis:
+   PAINEL_SENHA   = a senha de acesso ao painel
+   GRAFANA_USER   = fiscal_remoto
+   GRAFANA_PASS   = a senha do Grafana
+   (SESSION_SECRET e gerada sozinha pelo render.yaml; sem blueprint, ponha um texto aleatorio longo)
+4) Deploy. Abra a URL .onrender.com e digite a senha.
+
+Notas:
+- O login do Grafana saiu do HTML; agora fica so no servidor.
+- Sair: /logout. Sessao dura 12 h. 5 erros de senha bloqueiam o IP por 15 min.
+- A aba "Link do PC" foi desligada (ela mede a placa de rede do PC local, nao funciona na nuvem).
+- O plano free do Render "dorme" apos ~15 min sem acesso; o primeiro acesso demora ~1 min.
+- Como a senha do Grafana ja ficou exposta no arquivo antigo, vale trocar a senha dessa conta.

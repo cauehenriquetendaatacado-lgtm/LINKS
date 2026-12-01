@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: painel-fiscal-remoto
+    runtime: node
+    plan: free
+    buildCommand: echo ok
+    startCommand: node server.js
+    envVars:
+      - key: PAINEL_SENHA
+        sync: false
+      - key: GRAFANA_USER
+        sync: false
+      - key: GRAFANA_PASS
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
