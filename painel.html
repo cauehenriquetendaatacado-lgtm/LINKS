@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#050914">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CT01 - Fiscal Remoto - Consumo Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050914;--pn:#080e20;--ln:#2a3a63;--ln2:#16223f;--tx:#dce8ff;--mu:#7389b5;--bl:#2aa7ff;--ok:#2fd08a;--bd:#e5436f;--or:#f0a043;--ye:#f2c14e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:clamp(10px,min(1.05vw,1.95vh),19px)}
+body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{height:100%;padding:.6em;display:grid;gap:.5em;grid-template-rows:minmax(0,17%) auto minmax(0,1fr);grid-template-columns:100%}
+.p{background:radial-gradient(120% 100% at 50% 0%,#0d1830,var(--pn) 65%);border:1px solid var(--ln);border-radius:.6em;box-shadow:0 0 0 2px #0b1226,0 0 0 3px var(--ln2);padding:.55em .7em;position:relative;min-width:0;min-height:0;overflow:hidden}
+.k{font-size:.78em;letter-spacing:.09em;color:var(--mu);text-transform:uppercase;display:flex;justify-content:space-between;gap:.5em}
+.top{display:grid;gap:.5em;grid-template-columns:14fr 15fr 71fr;min-height:0}
+.gauge svg{width:100%;height:calc(100% - 1.4em)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.3em .6em;height:calc(100% - 1.4em);margin-top:.3em}
+.mini div{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mini small{font-size:.7em;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini b{font-size:1.5em;font-weight:600;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{display:grid;grid-template-columns:auto 1fr auto auto;gap:1.2em;align-items:center}
+.big{font-size:4.4em;font-weight:700;line-height:.9;color:#fff;letter-spacing:-.02em}
+.big small{font-size:.28em;font-weight:500;color:var(--mu);letter-spacing:0;margin-left:.3em}
+.cap{font-size:.8em;color:var(--mu);line-height:1.15;margin-top:.3em}
+.spark{height:70%;width:100%}
+.tb{display:grid;grid-template-columns:auto auto auto;gap:.15em .9em;font-size:.82em;align-items:center}
+.tb span:nth-child(3n+1){color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.tb span:nth-child(3n+2){font-weight:600;text-align:right}
+.tb span:nth-child(3n){text-align:right;font-weight:600}
+.up{color:var(--ok)}.dn{color:var(--bd)}
+.btns{display:flex;flex-direction:column;gap:.4em}
+button,select{font:inherit;font-size:.85em;color:var(--tx);border-radius:.35em;padding:.25em .9em;cursor:pointer;border:1px solid #2a4f86;background:#0e2142}
+button.pr{background:linear-gradient(#2aa7ff,#1478d4);border-color:#7fd0ff;color:#fff;font-weight:600;box-shadow:0 0 12px #2aa7ff66}
+button:hover,select:hover{filter:brightness(1.2)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.sub{font-size:.8em;color:var(--mu);display:flex;gap:1em;align-items:center;flex-wrap:wrap;padding:0 .3em}
+.sub i{width:.55em;height:.55em;border-radius:50%;background:var(--ok);display:inline-block;margin-right:.4em;animation:pu 2.4s ease-in-out infinite}
+.sub select{padding:.05em .4em;font-size:.95em}
+.bd{display:grid;gap:.5em;grid-template-columns:19fr 1fr;min-height:0}
+.bd{grid-template-columns:20fr 69fr 11fr}
+.col{display:grid;gap:.5em;grid-template-rows:auto auto auto;align-content:start;min-height:0}
+.globe svg{width:100%;height:68%;display:block;margin:.4em auto 0}
+.glc{font-size:.8em;color:var(--mu);border-top:1px solid var(--ln2);padding-top:.35em;line-height:1.3}
+.glc b{color:var(--tx);font-weight:600}
+.sh{height:.7em;border-radius:.2em;display:flex;overflow:hidden;margin:.45em 0 .35em;background:#10203f}
+.sh i{display:block;height:100%;transition:width .9s}
+.rw{display:grid;grid-template-columns:auto 1fr auto auto;gap:.5em;align-items:center;font-size:.85em;padding:.12em 0;border-top:1px solid var(--ln2)}
+.rw s{width:.8em;height:.8em;border:1px solid var(--ln);border-radius:.15em;background:#0e1a35}
+#pcr .rw{padding:.06em 0}#pcr .rw em{min-width:3em}
+.rw span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rw b{font-weight:600}.rw em{font-style:normal;color:var(--mu);min-width:2.6em;text-align:right}
+.sk svg{width:100%;height:100%;display:block}
+.sk{padding:.2em}
+.lst{display:flex;flex-direction:column;gap:.4em;padding:.5em .45em}
+.lst .k{margin-bottom:.1em}
+.it{border:1px solid var(--ln2);border-radius:.35em;background:#0a1429;padding:.15em .4em;min-height:0;flex:1 1 0;max-height:3.2em;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.it.hl{border-color:#9db4e6;box-shadow:0 0 0 1px #0b1226,0 0 0 2px #2a3a63}
+.it small{font-size:.72em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it b{font-size:.95em;font-weight:600;text-align:right;white-space:nowrap}
+.rb{position:absolute;right:.6em;bottom:.6em;width:2.6em;height:2.6em;border-radius:50%;padding:0;display:grid;place-items:center;background:radial-gradient(#0f3a6e,#07152c);border:1px solid #2aa7ff;box-shadow:0 0 14px #2aa7ffaa,inset 0 0 8px #2aa7ff88;z-index:2}
+text{fill:var(--tx);font-family:inherit}.mute{fill:var(--mu)}
+.edge{fill:none;stroke-width:1;opacity:.6}
+.dot{fill:none;stroke-linecap:round;stroke-width:2.2;stroke-dasharray:1.6 26.4;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{50%{opacity:.35}}
+.mer{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+@keyframes spin{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.dot,.pulse,.mer,.sub i{animation:none!important}}
+@media (max-width:760px){html,body{height:auto;font-size:14px}main{height:auto;display:flex;flex-direction:column}.top,.bd{display:flex;flex-direction:column}.p{min-height:9em}.sk{height:60vw}.lst .it{max-height:none}.hero{grid-template-columns:auto 1fr}.rb{position:fixed}}
+.tabs{display:flex;gap:.4em}.tab{padding:.2em 1.1em;font-weight:600;letter-spacing:.04em}.tab.on{background:linear-gradient(#2aa7ff,#1478d4);border-color:#7fd0ff;color:#fff;box-shadow:0 0 10px #2aa7ff66}
+</style>
+</head>
+<body>
+<main>
+<section class="top">
+ <div class="p gauge"><div class="k"><span id="gtt">Estado dos links</span><span id="gt">ao vivo</span></div><svg id="gs" viewBox="0 0 100 70" role="img" aria-label="Estado geral dos links"></svg></div>
+ <div class="p"><div class="k"><span>Resumo</span></div><div class="mini" id="mini"></div></div>
+ <div class="p"><div class="k"><span>Consumo total</span><span id="stamp"></span></div>
+  <div class="hero">
+   <div><div class="big"><span id="bigv">0</span><small>Mb/s</small></div><div class="cap"><span id="capt">consumo somado dos links</span><br>janela: <span id="rng"></span></div></div>
+   <svg class="spark" id="sp" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div class="tb" id="tb"></div>
+   <div class="btns"><button class="pr" id="full" type="button">Tela cheia</button><button id="now" type="button">Atualizar agora</button></div>
+  </div></div>
+</section>
+<div class="sub"><span class="tabs" role="tablist"><button class="tab on" id="tL" type="button" aria-pressed="true">Links</button><button class="tab" id="tP" type="button" aria-pressed="false">Link do PC</button></span><span><i></i><span id="nl"></span></span><label for="iv">Atualizar a cada</label><select id="iv"><option value="1">1 s</option><option value="2">2 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option><option value="60">60 s</option></select></div>
+<section class="bd">
+ <div class="col">
+  <div class="p globe"><div class="k"><span>Monitoramento de links</span><span>ao vivo</span></div>
+   <div class="glc"><span id="glt"><b>CT01</b> · Fiscal Remoto</span><br><span id="gsub"></span></div></div>
+  <div class="p"><div class="k"><span>Download x Upload</span><span id="shp"></span></div><div class="sh"><i id="sd" style="background:var(--or)"></i><i id="su" style="background:var(--bd)"></i></div><div id="rows"></div></div>
+  <div class="p" id="pcp" style="display:none"><div class="k"><span>Link do PC</span><span id="pcs">verificando…</span></div><div id="pcr"></div></div>
+  <div class="p" id="usp"><div class="k"><span>Quem está usando</span><span id="usc">…</span></div><div id="usr"></div><div class="glc" id="usf"></div><div style="margin-top:.4em"><button id="usn" type="button">Meu nome</button></div></div>
+ </div>
+ <div class="p sk" id="skbox"><svg id="svg" viewBox="0 0 900 420" role="img" aria-label="Consumo dos links em Mb/s"><g id="layer"></g><g id="nodes"></g></svg></div>
+ <div class="p lst" id="lst"><div class="k"><span>Série</span><span>Valor</span></div></div>
+</section>
+</main>
+<button class="rb" id="pz" type="button" aria-label="Pausar atualização" title="Pausar / retomar"><svg width="16" height="16" viewBox="0 0 16 16" fill="#9fdcff" id="pzi"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+<script>
+// ===== Conexão com o Grafana =====
+// Lê o painel (uid abaixo), roda as mesmas consultas dele e preenche as redes.
+// user/pass: login do Grafana (Basic Auth). Se token estiver preenchido, ele tem prioridade.
+// token: conta de serviço do Grafana (papel Viewer). Vazio = usa o login já aberto no navegador.
+// Aberto pelo "Iniciar Painel.bat" (http://localhost), as chamadas passam pelo servidor local e não há bloqueio de CORS.
+// Para usar sem Grafana, deixe base:"" e (opcional) url com um JSON {"sources":[{n,down,up,on}]}.
+const CFG={base:location.protocol==="file:"?"https://painel.ksecurity.com.br":"",uid:"QRZZp3hGiyh",orgId:19,token:"",
+ links:["Americanet","REDFOX","Vivo"],alias:{Americanet:["vero"]},range:"now-3m",url:"",user:"fiscal_remoto",pass:"18EjL4WhPL2u"};
+let data={sources:[{n:"Americanet",down:35.0,up:3.3,on:true},{n:"REDFOX",down:62.9,up:12.7,on:true},{n:"Vivo",down:45.9,up:3.0,on:true}]};
+const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id),L=$("layer"),N=$("nodes");
+const f=n=>n.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+const COL={gb:"#bfe9ff",go:"#ffe2b0",gp:"#ffc0d6"},STR={gb:"#2aa7ff",go:"#f0a043",gp:"#e5436f"};
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||L).appendChild(e);return e}
+function txt(p,a,s){el("text",a,p).textContent=s}
+function band(x0,a0,b0,x1,a1,b1,g,speed,seed){
+ const m=(x0+x1)/2,cv=(y0,y1)=>`M${x0},${y0} C${m},${y0} ${m},${y1} ${x1},${y1}`;
+ el("path",{d:`${cv(a0,a1)} L${x1},${b1} C${m},${b1} ${m},${b0} ${x0},${b0} Z`,fill:`url(#${g})`});
+ el("path",{d:cv(a0,a1),class:"edge",stroke:STR[g]});el("path",{d:cv(b0,b1),class:"edge",stroke:STR[g]});
+ const n=Math.max(1,Math.round(((b0-a0)+(b1-a1))/2/7)),dur=28/speed;
+ for(let j=0;j<n;j++){
+  const t=(j+.5)/n,p=el("path",{d:cv(a0+(b0-a0)*t,a1+(b1-a1)*t),class:"dot",stroke:COL[g],opacity:.9});
+  p.style.animationDuration=dur+"s";p.style.animationDelay=-(((seed*.31+j*.57)%1)*dur)+"s";
+ }
+}
+let paints=[],tgt={},shown={},raf=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tween(a,ks,vs,fn,unit){
+ const t=el("text",a,N),nv=document.createTextNode(""),u=document.createElementNS(NS,"tspan");
+ if(unit){u.textContent=" "+unit;u.setAttribute("font-size","11");u.setAttribute("fill","#7389b5");u.setAttribute("font-weight","500")}
+ t.append(nv,u);ks.forEach((k,i)=>tgt[k]=vs[i]);paints.push(()=>{nv.nodeValue=fn(...ks.map(k=>shown[k]||0))})
+}
+function animate(){
+ cancelAnimationFrame(raf);
+ const ks=Object.keys(tgt),from={},t0=performance.now(),dur=still?1:900;
+ ks.forEach(k=>from[k]=shown[k]||0);
+ const step=now=>{const q=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-q,3);
+  ks.forEach(k=>shown[k]=from[k]+(tgt[k]-from[k])*e);paints.forEach(g=>g());if(q<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+}
+function render(){
+ L.replaceChildren();N.replaceChildren();paints=[];tgt={};
+ const S=data.sources,n=S.length,on=S.filter(s=>s.on),HX=470,HC=215,HH=170,top=HC-HH/2,NH=50,CX=735;
+ const D=on.reduce((a,s)=>a+s.down,0),U=on.reduce((a,s)=>a+s.up,0),tot=(D+U)||1,mx=tot;
+ let acc=top;const XS=view==="links"?(pcData.x||[]):[];
+ const hd=(x,t,s,an)=>{txt(N,{x,y:12,"font-size":11,"letter-spacing":".08em","text-anchor":an||"start"},t);txt(N,{x,y:24,"font-size":10,class:"mute","text-anchor":an||"start"},s)};
+ hd(20,view==="pc"?"FONTE · PC":"FONTE · LINKS",n+(view==="pc"?" itens · ":" links · ")+on.length+" online"+(XS.length?" · + PC":""));hd(HX,"HUB","consumo somado","middle");hd(CX,"SAÍDA","download · upload");
+ const AL=S.concat(XS),m=AL.length,nh=m>6?Math.max(22,Math.min(50,Math.floor(300/(m-1))-4)):50,cp=nh<44,SW=cp?190:150;
+ AL.forEach((s,i)=>{
+  const isX=i>=n,y=m===1?180:36+i*(300/(m-1)),cy=y+nh/2,tt=s.down+s.up,live=!isX&&s.on&&tt>0,col=s.on?"#2fd08a":"#e5436f";
+  if(live){const h=HH*tt/tot,lt=Math.max(4,Math.min(nh-8,h*.6));band(20+SW,cy-lt/2,cy+lt/2,HX-14,acc,acc+h,"gb",30+90*tt/mx,i);acc+=h}
+  else el("path",{d:`M${20+SW},${cy} C320,${cy} 320,${HC} ${HX-14},${HC}`,fill:"none",stroke:(s.lbl&&s.on)?"#3a5a96":"#e5436f","stroke-width":1.5,"stroke-dasharray":"4 6",opacity:.5});
+  el("rect",{x:20,y,width:SW,height:nh,rx:5,fill:"#0a1429",stroke:s.on?"#3a5a96":"#e5436f"},N);
+  if(cp){
+   el("rect",{x:27,y:y+(nh-12)/2,width:12,height:12,rx:2,fill:col,"fill-opacity":.25,stroke:col},N);
+   txt(N,{x:46,y:y+nh/2+5,"font-size":13,"font-weight":600},s.n);
+   if(s.lbl)txt(N,{x:20+SW-6,y:y+nh/2+4,"font-size":11,"font-weight":600,"text-anchor":"end",fill:s.on?"#dce8ff":col},s.lbl);
+   else tween({x:20+SW-6,y:y+nh/2+4,"font-size":11,"font-weight":600,"text-anchor":"end"},["d"+i,"u"+i],[s.down,s.up],(d,u)=>"\u2193"+f(d)+" \u2191"+f(u));
+  }else{
+   el("rect",{x:27,y:y+8,width:12,height:12,rx:2,fill:col,"fill-opacity":.25,stroke:col},N);
+   txt(N,{x:46,y:y+19,"font-size":15,"font-weight":600},s.n);
+   el("circle",{cx:34,cy:y+37,r:3.5,fill:col,class:s.on?"pulse":""},N);
+   txt(N,{x:42,y:y+41,"font-size":12,fill:col},s.on?"ON":"OFF");
+   if(s.lbl)txt(N,{x:164,y:y+41,"font-size":12,"font-weight":600,"text-anchor":"end"},s.lbl);
+   else tween({x:164,y:y+41,"font-size":12,"font-weight":600,"text-anchor":"end"},["d"+i,"u"+i],[s.down,s.up],(d,u)=>"\u2193"+f(d)+" \u2191"+f(u));
+  }
+ });
+ const hdn=HH*D/tot,hu=HH*U/tot,cards=[
+  {n:view==="pc"?"Itens OFF":"Links OFF",v:n-on.length,fm:x=>String(Math.round(x)),k:"off",y:32,c:n-on.length?"#e5436f":"#2fd08a",u:view==="pc"?"itens":"links"},
+  {n:view==="pc"?"Itens UP":"Links UP",v:on.length,fm:x=>String(Math.round(x)),k:"on",y:94,c:"#2aa7ff",u:view==="pc"?"itens":"links"},
+  {n:"Download total",v:D,fm:f,k:"D",y:156,c:"#f0a043",g:"go",h:hdn,a:top,u:"Mb/s"},
+  {n:"Upload total",v:U,fm:f,k:"U",y:256,c:"#e5436f",g:"gp",h:hu,a:top+hdn,u:"Mb/s"}];
+ cards.forEach(o=>{
+  if(o.g&&o.h>0){const cy=o.y+NH/2,e=Math.max(4,Math.min(NH-8,o.h*.6));band(HX+14,o.a,o.a+o.h,CX,cy-e/2,cy+e/2,o.g,30+90*o.h/HH,o.y)}
+  el("rect",{x:CX,y:o.y,width:150,height:NH,rx:5,fill:"#0a1429",stroke:"#3a5a96",opacity:.97},N);
+  el("rect",{x:CX+7,y:o.y+7,width:2.5,height:NH-14,rx:1,fill:o.c},N);
+  txt(N,{x:CX+17,y:o.y+17,"font-size":12,class:"mute"},o.n);
+  tween({x:CX+17,y:o.y+42,"font-size":26,"font-weight":600,fill:o.c},[o.k],[o.v],o.fm,o.u);
+  if(o.g){const ix=CX+135,iy=o.y+7,I=el("g",{"aria-hidden":"true"},N);
+   el("path",{d:`M${ix},${iy} C${ix+7},${iy+7} ${ix+7},${iy+18} ${ix+5},${iy+26} L${ix-5},${iy+26} C${ix-7},${iy+18} ${ix-7},${iy+7} ${ix},${iy}Z`,fill:"#f0a043","fill-opacity":.9,stroke:"#ffd9a0","stroke-width":1},I);
+   el("circle",{cx:ix,cy:iy+12,r:2.4,fill:"#0a1429"},I);
+   [-8,0,8].forEach((dx,k)=>{const d=el("circle",{cx:ix+dx,cy:iy+36,r:1.7,fill:"#f0a043",class:"pulse"},I);d.style.animationDelay=(k*.4)+"s"})}
+ });
+ el("rect",{x:HX-14,y:top,width:28,height:HH,rx:7,fill:"url(#hub)",stroke:"#7fd0ff","stroke-opacity":.9},N);
+ txt(N,{x:HX,y:top+HH+20,"text-anchor":"middle","font-size":12,class:"mute"},view==="pc"?"Consumo do PC":"Consumo total");
+ tween({x:HX,y:top+HH+40,"text-anchor":"middle","font-size":20,"font-weight":600},["T"],[D+U],x=>f(x)+" Mb/s");
+ paints.forEach(g=>g());animate();
+}
+// gradiente do hub (definido uma vez)
+(function(){const d=el("defs",{},$("svg")),g=el("linearGradient",{id:"hub",x1:0,x2:1},d);
+ [["0","#0b2c58"],["0.5","#1c7fd0"],["1","#0b2c58"]].forEach(a=>el("stop",{offset:a[0],"stop-color":a[1]},g));
+ [["gb","#2aa7ff"],["go","#f0a043"],["gp","#e5436f"]].forEach(a=>{const l=el("linearGradient",{id:a[0]},d);
+  el("stop",{offset:0,"stop-color":a[1],"stop-opacity":.42},l);el("stop",{offset:1,"stop-color":a[1],"stop-opacity":.16},l)})})();
+// ===== painéis ao redor =====
+const histL=[],histP=[],ver=[];let hist=histL,prev={D:0,U:0},paused=false;
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+ const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0},${y0} A${r},${r} 0 ${a1-a0>180?1:0} 1 ${x1},${y1}`}
+function ui(){
+ const S=data.sources,on=S.filter(s=>s.on),D=on.reduce((a,s)=>a+s.down,0),U=on.reduce((a,s)=>a+s.up,0),T=D+U;
+ const avg=hist.length?hist.reduce((a,b)=>a+b,0)/hist.length:T,pk=hist.length?Math.max(...hist):T;
+ // medidor
+ const ok=on.length===S.length,none=on.length===0,col=ok?"#f2c14e":none?"#e5436f":"#f0a043",ltr=ok?"E":none?"C":"A",frac=S.length?on.length/S.length:0;
+ const g=$("gs");g.replaceChildren();
+ for(let i=0;i<=10;i++){const a=(135+27*i)*Math.PI/180;el("line",{x1:50+36*Math.cos(a),y1:38+36*Math.sin(a),x2:50+(i%5?39:41)*Math.cos(a),y2:38+(i%5?39:41)*Math.sin(a),stroke:"#7389b5","stroke-width":.8},g)}
+ el("path",{d:arc(50,38,30,135,405),fill:"none",stroke:"#1a2747","stroke-width":5,"stroke-linecap":"round"},g);
+ if(frac>0)el("path",{d:arc(50,38,30,135,135+270*frac),fill:"none",stroke:col,"stroke-width":5,"stroke-linecap":"round"},g);
+ txt(g,{x:50,y:48,"font-size":30,"font-weight":700,"text-anchor":"middle",fill:col},ltr);
+ txt(g,{x:50,y:66,"font-size":8,"text-anchor":"middle",class:"mute"},ok?"ESTÁVEL":none?"CRÍTICO":"ALERTA");
+ $("gt").textContent=on.length+"/"+S.length+" UP";
+ // resumo
+ const top=S.slice().sort((a,b)=>(b.down+b.up)-(a.down+a.up))[0];
+ const m=$("mini");m.replaceChildren();
+ [[view==="pc"?"Itens":"Links",S.length],["UP",on.length],["OFF",S.length-on.length],["Maior",top?top.n:"-"],["Pico",f(pk)],["Média",f(avg)]].forEach(([k,v])=>{const d=h("div");d.append(h("small","",k),h("b","",v));m.append(d)});
+ // destaque
+ $("bigv").textContent=f(T);$("rng").textContent=view==="pc"?"tempo real":CFG.range.replace("now-","últimos ").replace(/m$/," min");
+ $("capt").textContent=view==="pc"?"consumo da placa de rede do PC":"consumo somado dos links";
+ $("gtt").textContent=view==="pc"?"Estado do PC":"Estado dos links";
+ $("glt").innerHTML=view==="pc"?"<b>PC</b> · Link local":"<b>CT01</b> · Fiscal Remoto";
+ const dl=(a,b)=>{const x=a-b;return h("span",x>=0?"up":"dn",(x>=0?"\u25B2 ":"\u25BC ")+f(Math.abs(x)))};
+ const tb=$("tb");tb.replaceChildren();
+ [["Download",D,dl(D,prev.D)],["Upload",U,dl(U,prev.U)],["Pico",pk,h("span","","Mb/s")],["Média",avg,h("span","","Mb/s")]].forEach(([k,v,d])=>tb.append(h("span","",k),h("span","",f(v)),d));
+ prev={D,U};
+ // sparkline
+ const sp=$("sp");sp.replaceChildren();
+ el("line",{x1:0,x2:100,y1:10,y2:10,stroke:"#2a3a63","stroke-width":1,"vector-effect":"non-scaling-stroke"},sp);
+ if(hist.length>1){const lo=Math.min(...hist),hi=Math.max(...hist),r=(hi-lo)||1;
+  el("polyline",{points:hist.map((v,i)=>(i*100/(hist.length-1)).toFixed(1)+","+(18-(v-lo)/r*16).toFixed(1)).join(" "),fill:"none",stroke:"#9db4e6","stroke-width":1.2,"vector-effect":"non-scaling-stroke"},sp)}
+ $("nl").textContent=S.length+(view==="pc"?" itens monitorados · ":" links monitorados · ")+on.length+" online";
+ $("gsub").textContent="Consumo: ↓ "+f(D)+" ↑ "+f(U)+" Mb/s";
+ // download x upload + linhas
+ const dp=T?D/T*100:0;$("sd").style.width=dp+"%";$("su").style.width=(T?100-dp:0)+"%";$("shp").textContent=Math.round(dp)+"% / "+Math.round(T?100-dp:0)+"%";
+ const rows=$("rows");rows.replaceChildren();
+ S.slice(0,4).forEach(s=>{const t=s.down+s.up,r=h("div","rw");r.append(h("s"),h("span","",s.n),h("b","",s.lbl||f(t)),h("em","",s.lbl?(s.on?"OK":"OFF"):T&&s.on?Math.round(t/T*100)+"%":"OFF"));rows.append(r)});
+ // lista de séries
+ const lst=$("lst");[...lst.querySelectorAll(".it")].forEach(e=>e.remove());
+ let items=view==="pc"?(data.items||[]):(window.SERIES||[]).filter(s=>s.v!=null).map(s=>({n:(String(s.name).trim()||s.panel),v:s.unit in UN?f(mb(s))+" Mb/s":f(s.v),x:mb(s)}));
+ if(!items.length)items=S.flatMap(s=>[{n:s.n+" ↓",v:f(s.down)+" Mb/s",x:s.down},{n:s.n+" ↑",v:f(s.up)+" Mb/s",x:s.up}]);
+ items=items.slice(0,14);const big=items.map(i=>i.x).sort((a,b)=>b-a)[2];
+ items.forEach(i=>{const e=h("div","it"+(i.x>=big&&i.x>0?" hl":""));e.append(h("small","",i.n),h("b","",i.v));lst.append(e)});
+}
+// atualização com intervalo escolhido
+const sel=$("iv"),stamp=$("stamp");
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let secs=+ls.get("fr-iv")||5,timer,cur=JSON.stringify(data.sources);
+if(![...sel.options].some(o=>+o.value===secs))secs=5;
+sel.value=secs;
+let DASH=null;
+async function gf(path,opt){
+ const h={"Content-Type":"application/json"};if(CFG.token)h.Authorization="Bearer "+CFG.token;
+ else if(CFG.user)h.Authorization="Basic "+btoa(CFG.user+":"+CFG.pass);
+ const r=await fetch(CFG.base+path,{...opt,headers:h,credentials:(CFG.token||CFG.user)?"omit":"include",cache:"no-store"});
+ if(!r.ok){let t="";try{t=(await r.text()).slice(0,140)}catch(x){}const e=new Error("HTTP "+r.status+(t?" - "+t:""));e.status=r.status;throw e}
+ const tx=await r.text();try{return JSON.parse(tx)}catch(x){const e=new Error("resposta não é JSON: "+tx.slice(0,100).replace(/\s+/g," "));e.status=r.status;throw e}
+}
+function panelsOf(d){
+ const out=[];let row="";
+ (function walk(list){for(const p of list||[]){
+  if(p.type==="row"){row=p.title||"";if(p.panels&&p.panels.length)walk(p.panels);continue}
+  if(p.targets&&p.targets.length)out.push({p,row});
+ }})(d.panels);
+ return out;
+}
+function subst(obj,d){ // troca variáveis do dashboard ($var, ${var}, [[var]]) pelo valor atual
+ let s=JSON.stringify(obj);
+ const vars=((d.templating&&d.templating.list)||[]).slice().sort((x,y)=>y.name.length-x.name.length);
+ for(const v of vars){
+  const c=v.current&&v.current.value;if(c==null||c==="$__all")continue;
+  const val=String(Array.isArray(c)?(c.length>1?"("+c.join("|")+")":c[0]):c).replace(/\\/g,"\\\\").replace(/"/g,'\\"');
+  s=s.split("${"+v.name+"}").join(val).split("[["+v.name+"]]").join(val).split("$"+v.name).join(val);
+ }
+ return JSON.parse(s);
+}
+const UN={decbytes:8e-6,bytes:8e-6,bits:1e-6,bps:1e-6,Bps:8e-6,binBps:8e-6,Kbits:1e-3,Mbits:1,Gbits:1e3,KBs:8e-3,MBs:8,GBs:8e3};
+const mb=s=>s.v==null?0:s.v*(s.unit in UN?UN[s.unit]:1);
+// cópia do dashboard exportado (usada se a API /api/dashboards não responder)
+const DASH_FALLBACK={"annotations":{"list":[{"builtIn":1,"datasource":{"type":"datasource","uid":"grafana"},"enable":true,"hide":true,"iconColor":"rgba(0, 211, 255, 1)","name":"Annotations & Alerts","target":{"limit":100,"matchAny":false,"tags":[],"type":"dashboard"},"type":"dashboard"}]},"editable":true,"fiscalYearStartMonth":0,"graphTooltip":0,"id":190,"links":[],"panels":[{"collapsed":false,"gridPos":{"h":1,"w":24,"x":0,"y":0},"id":521,"panels":[],"title":"CT01 - Fiscal Remoto - Consumo LInks","type":"row"},{"datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"dflch2ir262gwe"},"description":"","fieldConfig":{"defaults":{"decimals":1,"mappings":[{"options":{"from":1,"result":{"text":""},"to":1},"type":"range"},{"options":{"from":2,"result":{"text":""},"to":2},"type":"range"}],"min":0,"thresholds":{"mode":"absolute","steps":[{"color":"#299c46"},{"color":"#FADE2A","value":188743680},{"color":"#C4162A","value":199229440}]},"unit":"Bps"},"overrides":[]},"gridPos":{"h":3,"w":3,"x":0,"y":1},"id":542,"maxDataPoints":100,"options":{"colorMode":"background","graphMode":"none","justifyMode":"auto","orientation":"horizontal","percentChangeColorMode":"standard","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"showPercentChange":false,"textMode":"auto","wideLayout":true},"pluginVersion":"12.1.1","targets":[{"application":{"filter":""},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"df792f75-b331-487b-9141-8a1818ff3fdc"},"evaltype":"0","functions":[],"group":{"filter":"Tenda Atacado"},"host":{"filter":"Tenda Atacado - Firewall Fiscal Remoto - Node 1 NGFW"},"item":{"filter":"Incoming traffic on interface eth0_0.270"},"itemTag":{"filter":"Application: Interfaces"},"macro":{"filter":""},"options":{"count":false,"disableDataAlignment":false,"showDisabledItems":false,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"A","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""}}],"title":"CT01 - FISCAL REMOTO - VERO - 200MB - DOWNLOAD","transparent":true,"type":"stat"},{"datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"dflch2ir262gwe"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"decimals":1,"mappings":[{"options":{"from":2,"result":{"index":0},"to":2},"type":"range"},{"options":{"from":1,"result":{"index":1},"to":1},"type":"range"}],"min":0,"thresholds":{"mode":"absolute","steps":[{"color":"dark-green"},{"color":"#EAB839","value":267001600},{"color":"dark-orange","value":309600000}]},"unit":"decbytes"},"overrides":[]},"gridPos":{"h":3,"w":3,"x":3,"y":1},"id":524,"options":{"colorMode":"background","graphMode":"none","justifyMode":"auto","orientation":"horizontal","percentChangeColorMode":"standard","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"showPercentChange":false,"textMode":"auto","wideLayout":true},"pluginVersion":"12.1.1","targets":[{"application":{"filter":""},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"df792f75-b331-487b-9141-8a1818ff3fdc"},"evaltype":"0","functions":[{"added":true,"def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["Download RedFox"],"text":"setAlias()"}],"group":{"filter":"Tenda Atacado"},"host":{"filter":"Tenda Atacado - Firewall Fiscal Remoto - Node 1 NGFW"},"item":{"filter":"Incoming traffic on interface eth0_0.260"},"itemTag":{"filter":"Application: Interfaces"},"macro":{"filter":""},"options":{"count":false,"disableDataAlignment":false,"showDisabledItems":true,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"A","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""}}],"title":"CT01 - FISCAL REMOTO - REDFOX - 300MB - DOWNLOAD","type":"stat"},{"datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"dflch2ir262gwe"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"decimals":1,"mappings":[{"options":{"from":2,"result":{"index":0},"to":2},"type":"range"},{"options":{"from":1,"result":{"index":1},"to":1},"type":"range"}],"min":0,"thresholds":{"mode":"absolute","steps":[{"color":"dark-green"},{"color":"#EAB839","value":136314880},{"color":"dark-red","value":209715200}]},"unit":"decbytes"},"overrides":[]},"gridPos":{"h":3,"w":3,"x":6,"y":1},"id":538,"options":{"colorMode":"background","graphMode":"none","justifyMode":"auto","orientation":"horizontal","percentChangeColorMode":"standard","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"showPercentChange":false,"textMode":"auto","wideLayout":true},"pluginVersion":"12.1.1","targets":[{"application":{"filter":""},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"df792f75-b331-487b-9141-8a1818ff3fdc"},"evaltype":"0","functions":[{"added":true,"def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["Download Vivo"],"text":"setAlias()"}],"group":{"filter":"Tenda Atacado"},"host":{"filter":"Tenda Atacado - Firewall Fiscal Remoto - Node 1 NGFW"},"item":{"filter":"Incoming traffic on interface eth0_0.280"},"itemTag":{"filter":"Application: Interfaces"},"macro":{"filter":""},"options":{"count":false,"disableDataAlignment":false,"showDisabledItems":true,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"A","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""}}],"title":"CT01 - FISCAL REMOTO - Vivo- 200MB - DOWNLOAD","type":"stat"},{"datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"dflch2ir262gwe"},"description":"","fieldConfig":{"defaults":{"decimals":1,"mappings":[{"options":{"from":1,"result":{"text":""},"to":1},"type":"range"},{"options":{"from":2,"result":{"text":""},"to":2},"type":"range"}],"min":0,"thresholds":{"mode":"absolute","steps":[{"color":"#299c46"},{"color":"#FADE2A","value":157286400},{"color":"dark-orange","value":199229440}]},"unit":"Bps"},"overrides":[]},"gridPos":{"h":3,"w":3,"x":0,"y":4},"id":523,"maxDataPoints":100,"options":{"colorMode":"background","graphMode":"none","justifyMode":"auto","orientation":"horizontal","percentChangeColorMode":"standard","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"showPercentChange":false,"textMode":"auto","wideLayout":true},"pluginVersion":"12.1.1","targets":[{"application":{"filter":"Interfaces"},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"Fc294x6nk"},"evaltype":"0","functions":[{"$$hashKey":"object:708","def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["Upload Vero"],"text":"setAlias(Download )"}],"group":{"filter":"Tenda Atacado"},"host":{"filter":"Tenda Atacado - Firewall Fiscal Remoto - Node 1 NGFW"},"item":{"filter":"Outgoing traffic on interface eth0_0.270"},"itemTag":{"filter":"Application: Interfaces"},"macro":{"filter":""},"options":{"count":true,"disableDataAlignment":false,"minSeverity":3,"showDisabledItems":true,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"A","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""},"triggers":{"acknowledged":2}}],"title":"CT01 - FISCAL REMOTO - VERO - 200MB - UPLOAD","type":"stat"},{"datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"dflch2ir262gwe"},"description":"","fieldConfig":{"defaults":{"decimals":1,"mappings":[{"options":{"from":1,"result":{"text":""},"to":1},"type":"range"},{"options":{"from":2,"result":{"text":""},"to":2},"type":"range"}],"min":0,"thresholds":{"mode":"absolute","steps":[{"color":"#299c46"},{"color":"#FADE2A","value":267001600},{"color":"dark-orange","value":309600000}]},"unit":"Bps"},"overrides":[]},"gridPos":{"h":3,"w":3,"x":3,"y":4},"id":525,"maxDataPoints":100,"options":{"colorMode":"background","graphMode":"none","justifyMode":"auto","orientation":"horizontal","percentChangeColorMode":"standard","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"showPercentChange":false,"textMode":"auto","wideLayout":true},"pluginVersion":"12.1.1","targets":[{"application":{"filter":"Interfaces"},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"Fc294x6nk"},"evaltype":"0","functions":[{"$$hashKey":"object:708","def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["Upload RedFox"],"text":"setAlias(Download )"}],"group":{"filter":"Tenda Atacado"},"host":{"filter":"Tenda Atacado - Firewall Fiscal Remoto - Node 1 NGFW"},"item":{"filter":"Outgoing traffic on interface eth0_0.260"},"itemTag":{"filter":"Application: Interfaces"},"macro":{"filter":""},"options":{"count":true,"disableDataAlignment":false,"minSeverity":3,"showDisabledItems":true,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"A","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""},"triggers":{"acknowledged":2}}],"title":"CT01 - FISCAL REMOTO - REDFOX - 300MB - UPLOAD","type":"stat"},{"datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"dflch2ir262gwe"},"description":"","fieldConfig":{"defaults":{"decimals":1,"mappings":[{"options":{"from":1,"result":{"text":""},"to":1},"type":"range"},{"options":{"from":2,"result":{"text":""},"to":2},"type":"range"}],"min":0,"thresholds":{"mode":"absolute","steps":[{"color":"#299c46"},{"color":"#FADE2A","value":136314880},{"color":"dark-red","value":209715200}]},"unit":"Bps"},"overrides":[]},"gridPos":{"h":3,"w":3,"x":6,"y":4},"id":539,"maxDataPoints":100,"options":{"colorMode":"background","graphMode":"none","justifyMode":"auto","orientation":"horizontal","percentChangeColorMode":"standard","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"showPercentChange":false,"textMode":"auto","wideLayout":true},"pluginVersion":"12.1.1","targets":[{"application":{"filter":"Interfaces"},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"Fc294x6nk"},"evaltype":"0","functions":[{"$$hashKey":"object:708","def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["Upload Vivo"],"text":"setAlias(Download )"}],"group":{"filter":"Tenda Atacado"},"host":{"filter":"Tenda Atacado - Firewall Fiscal Remoto - Node 1 NGFW"},"item":{"filter":"Outgoing traffic on interface eth0_0.280"},"itemTag":{"filter":"Application: Interfaces"},"macro":{"filter":""},"options":{"count":true,"disableDataAlignment":false,"minSeverity":3,"showDisabledItems":true,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"A","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""},"triggers":{"acknowledged":2}}],"title":"CT01 - FISCAL REMOTO - VIVO - 200MB - UPLOAD","type":"stat"},{"collapsed":false,"gridPos":{"h":1,"w":24,"x":0,"y":7},"id":540,"panels":[],"title":"CT01 - Fiscal remoto - Disponibilidade","type":"row"},{"datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"dflch2ir262gwe"},"description":"","fieldConfig":{"defaults":{"decimals":1,"mappings":[{"options":{"from":1,"result":{"text":"UP"},"to":1},"type":"range"},{"options":{"from":0,"result":{"text":"Down"},"to":0},"type":"range"}],"min":0,"thresholds":{"mode":"absolute","steps":[{"color":"#299c46"},{"color":"dark-red","value":0},{"color":"dark-green","value":1}]},"unit":"Bps"},"overrides":[]},"gridPos":{"h":7,"w":9,"x":0,"y":8},"id":541,"maxDataPoints":100,"options":{"colorMode":"background","graphMode":"none","justifyMode":"auto","orientation":"horizontal","percentChangeColorMode":"standard","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"showPercentChange":false,"textMode":"auto","wideLayout":true},"pluginVersion":"12.1.1","targets":[{"application":{"filter":"Status"},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"Fc294x6nk"},"evaltype":"0","functions":[{"$$hashKey":"object:278","def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["CT01 - FISCAL REMOTO - REDFOX"],"text":"setAlias(VX01 - Vivo)"}],"group":{"filter":"Tenda Atacado"},"host":{"filter":"Tenda Atacado - CT01 Fiscal Remoto - RedFox - Peer VPN Node 1 - 186.250.49.66"},"item":{"filter":"ICMP ping"},"itemTag":{"filter":"Application: Status"},"macro":{"filter":""},"options":{"count":true,"disableDataAlignment":false,"minSeverity":3,"showDisabledItems":true,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"B","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""},"triggers":{"acknowledged":2}},{"application":{"filter":""},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"df792f75-b331-487b-9141-8a1818ff3fdc"},"evaltype":"0","functions":[{"added":true,"def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["CT01 - FISCAL REMOTO - Vivo"],"text":"setAlias()"}],"group":{"filter":"Tenda Atacado"},"hide":false,"host":{"filter":"Tenda Atacado - CT01 - Fiscal Remoto - Vivo - Peer VPN Node 1 -  200.232.118.170"},"item":{"filter":"ICMP ping"},"itemTag":{"filter":"Application: Status"},"macro":{"filter":""},"options":{"count":false,"disableDataAlignment":false,"showDisabledItems":false,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"A","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""}},{"application":{"filter":""},"countTriggersBy":"","datasource":{"type":"alexanderzobnin-zabbix-datasource","uid":"df792f75-b331-487b-9141-8a1818ff3fdc"},"evaltype":"0","functions":[{"added":true,"def":{"category":"Alias","defaultParams":[],"name":"setAlias","params":[{"name":"alias","type":"string"}]},"params":["CT01 - FISCAL REMOTO - Americanet"],"text":"setAlias()"}],"group":{"filter":"Tenda Atacado"},"hide":false,"host":{"filter":"Tenda Atacado - CT01 - Fiscal Remoto - VERO - Peer VPN Node 1 - 191.241.224.18"},"item":{"filter":"ICMP ping"},"itemTag":{"filter":"Application: Status"},"macro":{"filter":""},"options":{"count":false,"disableDataAlignment":false,"showDisabledItems":false,"skipEmptyValues":false,"useTrends":"default","useZabbixValueMapping":false},"proxy":{"filter":""},"queryType":"0","refId":"C","resultFormat":"time_series","schema":12,"table":{"skipEmptyValues":false},"tags":{"filter":""},"textFilter":"","trigger":{"filter":""}}],"title":"CT01 - FIscal Remoto","type":"stat"}],"preload":false,"refresh":"5s","schemaVersion":41,"tags":[],"templating":{"list":[]},"time":{"from":"now-3m","to":"now"},"timepicker":{},"timezone":"","title":"CT01 Fiscal Remoto - Informações de links e Disponibilidade","uid":"QRZZp3hGiyh","version":19};
+// datasources: se o uid de uma consulta não existir (404 "Data source not found"), tenta o do painel e os do Zabbix
+const DSMAP={};let DSLIST=null;
+const dsUid=d=>typeof d==="string"?d:(d&&d.uid)||"";
+const dsSet=(q,u)=>({...q,datasource:{...(typeof q.datasource==="object"&&q.datasource?q.datasource:{}),uid:u}});
+async function dsCands(p){
+ const c=[];const add=u=>{if(u&&!c.includes(u))c.push(u)};
+ add(dsUid(p.datasource));
+ if(DSLIST===null){DSLIST=[];try{const l=await gf("/api/datasources");DSLIST=(Array.isArray(l)?l:[]).filter(d=>/zabbix/i.test(d.type||"")).map(d=>d.uid)}catch(e){}}
+ DSLIST.forEach(add);
+ (DASH.panels||[]).forEach(function w(x){add(dsUid(x.datasource));(x.targets||[]).forEach(t=>add(dsUid(t.datasource)));(x.panels||[]).forEach(w)});
+ return c;
+}
+async function runQ(qs,p){
+ const post=q=>gf("/api/ds/query?orgId="+CFG.orgId,{method:"POST",body:JSON.stringify({queries:q,from:CFG.range,to:"now"})});
+ const orig=qs.map(q=>dsUid(q.datasource));
+ qs=qs.map(q=>DSMAP[dsUid(q.datasource)]?dsSet(q,DSMAP[dsUid(q.datasource)]):q);
+ try{return await post(qs)}
+ catch(e){
+  if(!(e.status===404&&/data ?source/i.test(e.message)))throw e;
+  let last=e;
+  for(const u of await dsCands(p)){
+   try{const r=await post(qs.map(q=>dsSet(q,u)));orig.forEach(o=>{if(o)DSMAP[o]=u});return r}
+   catch(x){last=x;if(!(x.status===404&&/data ?source/i.test(x.message)))throw x}
+  }
+  throw last;
+ }
+}
+async function pull(){
+ if(!DASH){try{DASH=(await gf("/api/dashboards/uid/"+CFG.uid+"?orgId="+CFG.orgId)).dashboard}catch(e){DASH=DASH_FALLBACK}}
+ const series=[],errs=[],pl=panelsOf(DASH);
+ await Promise.all(pl.map(async({p,row})=>{
+  const qs=p.targets.filter(t=>!t.hide).map((t,i)=>{
+   const q=subst({...t,datasource:t.datasource||p.datasource,refId:t.refId||"Q"+i,intervalMs:1000,maxDataPoints:300},DASH);
+   if(typeof q.datasource==="string")q.datasource={uid:q.datasource};
+   return q;
+  });
+  let res;try{res=await runQ(qs,p)}catch(e){if(e.status===401||e.status===403)throw e;errs.push((p.title||"painel")+": "+e.message);return}
+  for(const rid in res.results)for(const fr of (res.results[rid].frames||[])){
+   const fs=fr.schema.fields,vals=fr.data.values;
+   fs.forEach((f,k)=>{
+    if(f.type!=="number")return;
+    const col=vals[k]||[];let v=null;for(let i=col.length-1;i>=0;i--)if(col[i]!=null){v=col[i];break}
+    const c=f.config||{},lb=f.labels?Object.values(f.labels).join(" "):"";
+    series.push({row,panel:p.title||"",name:(c.displayNameFromDS||c.displayName||fr.schema.name||f.name)+" "+lb,v,
+     unit:c.unit||(p.fieldConfig&&p.fieldConfig.defaults&&p.fieldConfig.defaults.unit)||""});
+   });
+  }
+ }));
+
+ window.PERR=errs;if(errs.length&&errs.length===pl.length)throw new Error(errs[0]);
+ window.SERIES=series; // para conferir no console (F12): console.table(SERIES)
+ return series;
+}
+function build(series){
+ const L=CFG.links,has=(s,n)=>{const t=(s.name+" "+s.panel).toLowerCase();return [n,...((CFG.alias||{})[n]||[])].some(x=>t.includes(x.toLowerCase()))};
+ const disp=series.filter(s=>/disponib/i.test(s.row));
+ let cons=series.filter(s=>/consumo/i.test(s.row));if(!cons.length)cons=series.filter(s=>!disp.includes(s));
+ const dn=/down|rx|recebid|entrada|\bin\b/i,upr=/upload|\bup\b|tx|envi|sa[ií]da|\bout\b/i;
+ return L.map((n,i)=>{
+  const m=cons.filter(s=>has(s,n));let d,u;
+  if(m.length>=2){d=m.find(s=>dn.test(s.name+s.panel))||m[0];u=m.find(s=>s!==d&&upr.test(s.name+s.panel))||m.find(s=>s!==d)}
+  else if(cons.length>=2*L.length){d=cons[i];u=cons[i+L.length]}
+  else if(m.length===1)d=m[0];
+  const st=disp.find(s=>has(s,n));
+  return{n,down:d?mb(d):0,up:u?mb(u):0,on:st?st.v>0:!!d};
+ });
+}
+const stL=()=>view==="links"?stamp:document.createElement("i");
+async function tick(){
+ pcTick();
+ try{
+  let src;
+  if(CFG.uid)src=build(await pull());
+  else if(CFG.url)src=(await (await fetch(CFG.url,{cache:"no-store"})).json()).sources;
+  else{stL().textContent="Valores de exemplo";ui();return}
+  const js=JSON.stringify(src);
+  if(js!==cur){cur=js;linksData={sources:src};if(view==="links"){data=linksData;render()}}
+  histL.push(src.filter(s=>s.on).reduce((a,s)=>a+s.down+s.up,0));if(histL.length>90)histL.shift();
+  ui();stL().textContent=src.every(s=>!s.down&&!s.up)?"Conectou, mas nenhuma série casou com os links (veja a lista Série e CFG.links)":"Atualizado "+new Date().toLocaleTimeString("pt-BR")+" · "+(window.SERIES||[]).length+" séries"+((window.PERR||[]).length?" · "+PERR.length+" painel(is) com erro (F12: PERR)":"");
+ }catch(e){
+  DASH=null;
+  stL().textContent=e.status===401||e.status===403?"Grafana: sem permissão (confira usuário/senha em CFG)":e instanceof TypeError?(location.protocol==="file:"?"Bloqueado (CORS): abra pelo Iniciar Painel.bat (endereço http://localhost:8080)":"Sem conexão com o servidor local ou com o Grafana: "+e.message):"Falha: "+e.message;
+ }
+}
+function start(){clearInterval(timer);if(!paused)timer=setInterval(tick,secs*1000)}
+sel.addEventListener("change",()=>{secs=+sel.value;ls.set("fr-iv",secs);start();tick()});
+$("now").addEventListener("click",tick);
+$("pz").addEventListener("click",()=>{paused=!paused;start();
+ $("pzi").innerHTML=paused?'<path d="M4 2l10 6-10 6z"/>':'<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>';
+ $("pz").setAttribute("aria-label",paused?"Retomar atualização":"Pausar atualização");stamp.textContent=paused?"Pausado":stamp.textContent});
+$("full").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})});
+// ===== Link do PC (ping.exe + PowerShell via servidor.ps1, rota /pc) =====
+let pcBusy=false,pcPrev=null,view=ls.get("fr-view")==="pc"?"pc":"links",linksData=data,
+ pcData={sources:[{n:"Placa de rede",down:0,up:0,on:false,lbl:"medindo…"}],items:[],x:[]};
+function pcQ(ms,loss){if(ms==null)return["#e5436f","OFF"];if(loss>0)return["#e5436f","PERDA"];return ms<60?["#2fd08a","OK"]:ms<150?["#f2c14e","ALTO"]:["#f0a043","LENTO"]}
+function pcRows(list){const w=$("pcr");w.replaceChildren();
+ list.forEach(([n,v,c,t])=>{const r=h("div","rw"),s=h("s");s.style.background=c+"55";s.style.borderColor=c;r.append(s,h("span","",n),h("b","",v),h("em","",t));w.append(r)})}
+function pcHead(t,c){const e=$("pcs");e.textContent=t;e.style.color=c}
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+function pcApply(o){pcData=o;const T=o.sources.filter(s=>s.on).reduce((a,s)=>a+s.down+s.up,0);
+ histP.push(T);if(histP.length>90)histP.shift();
+ if(view==="pc"){data=pcData;render();ui();stamp.textContent="Atualizado "+new Date().toLocaleTimeString("pt-BR")+" · medição do PC"}
+ else if(view==="links")render()}
+function switchView(v){view=v;ls.set("fr-view",v);
+ data=v==="pc"?pcData:linksData;hist=v==="pc"?histP:histL;
+ $("tL").classList.toggle("on",v==="links");$("tP").classList.toggle("on",v==="pc");
+ $("tL").setAttribute("aria-pressed",v==="links");$("tP").setAttribute("aria-pressed",v==="pc");
+ $("pcp").style.display=v==="pc"?"":"none";
+ const on=data.sources.filter(s=>s.on);prev={D:on.reduce((a,s)=>a+s.down,0),U:on.reduce((a,s)=>a+s.up,0)};
+ if(v==="links")stamp.textContent=cur?stamp.textContent:"";
+ render();ui()}
+$("tL").addEventListener("click",()=>{switchView("links");tick()});
+$("tP").addEventListener("click",()=>switchView("pc"));
+async function pcTick(){
+ if(pcBusy)return;pcBusy=true;
+ try{
+  const r=await fetch("/pc",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=await r.json(),A=d.ad,rows=[],S=[],I=[];let dn=null,up=null;
+  d.ping.forEach(p=>{const[c,t]=pcQ(p.ms,p.loss);rows.push([p.n,p.ms==null?"—":p.ms+" ms",c,t==="PERDA"?p.loss+"%":t])});
+  const[dc,dt]=d.dns==null?["#e5436f","OFF"]:d.dns<150?["#2fd08a","OK"]:["#f0a043","LENTO"];
+  rows.push(["DNS",d.dns==null?"—":d.dns+" ms",dc,dt]);
+  if(A){
+   if(pcPrev&&pcPrev.name===A.name){const s=(d.t-pcPrev.t)/1000;if(s>0){dn=Math.max(0,(A.rx-pcPrev.rx)*8/1e6/s);up=Math.max(0,(A.tx-pcPrev.tx)*8/1e6/s)}}
+   pcPrev={name:A.name,t:d.t,rx:A.rx,tx:A.tx};
+   const ok=A.status==="Up";
+   rows.push([A.name,A.speed||"—",ok?"#2fd08a":"#e5436f",ok?"UP":A.status]);
+   rows.push(["IP local",A.ip||"—","#2aa7ff","LAN"]);
+   rows.push(["PC ↓ download",dn==null?"…":f(dn),"#f0a043","Mb/s"]);
+   rows.push(["PC ↑ upload",up==null?"…":f(up),"#e5436f","Mb/s"]);
+   S.push({n:cut(A.name,14),down:dn||0,up:up||0,on:ok});
+   I.push({n:"PC ↓ download",v:dn==null?"…":f(dn)+" Mb/s",x:dn||0},{n:"PC ↑ upload",v:up==null?"…":f(up)+" Mb/s",x:up||0});
+  }else{pcPrev=null;rows.push(["Placa de rede","—","#e5436f","OFF"]);S.push({n:"Placa de rede",down:0,up:0,on:false,lbl:"sem placa"})}
+  d.ping.forEach(p=>{const ok=p.ms!=null&&p.loss<100,v=p.ms==null?"sem resposta":p.ms+" ms"+(p.loss>0?" · "+p.loss+"%":"");
+   S.push({n:p.n.split(" ")[0],down:0,up:0,on:ok,lbl:v});I.push({n:p.n+(p.a&&p.n.indexOf(p.a)<0?" ("+p.a+")":""),v,x:0})});
+  S.push({n:"DNS",down:0,up:0,on:d.dns!=null,lbl:d.dns==null?"falhou":d.dns+" ms"});I.push({n:"DNS",v:d.dns==null?"falhou":d.dns+" ms",x:0});
+  if(A){I.push({n:A.name+" · velocidade",v:A.speed||"—",x:0},{n:"IP local",v:A.ip||"—",x:0})}
+  if(d.gw)I.push({n:"Gateway IP",v:d.gw,x:0});
+  pcRows(rows);
+  const net=d.ping.filter(p=>p.a==="8.8.8.8"||p.a==="1.1.1.1").some(p=>p.ms!=null),gwOk=d.ping[0]&&d.ping[0].ms!=null;
+  if(net)pcHead("INTERNET OK","#2fd08a");else if(gwOk)pcHead("SEM INTERNET","#e5436f");else pcHead(d.gw?"SEM GATEWAY":"SEM REDE","#e5436f");
+  const X=[];
+  d.ping.forEach(p=>X.push({n:p.n.split(" ")[0],on:p.ms!=null&&p.loss<100,lbl:p.ms==null?"sem resposta":p.ms+" ms"+(p.loss>0?" · "+p.loss+"%":"")}));
+  X.push({n:"DNS",on:d.dns!=null,lbl:d.dns==null?"falhou":d.dns+" ms"});
+  if(A){const ok=A.status==="Up";
+   X.push({n:cut(A.name,12),on:ok,lbl:A.speed||"—"})}
+  else X.push({n:"Placa de rede",on:false,lbl:"sem placa"});
+  pcApply({sources:S,items:I,x:X});
+ }catch(e){
+  const m=location.protocol==="file:"?"abra pelo .bat":"sem resposta";pcHead(m,"#f0a043");
+  pcApply({sources:[{n:"Servidor local",down:0,up:0,on:false,lbl:m}],items:[{n:"Servidor local",v:m,x:0}],x:[{n:"PC (servidor local)",on:false,lbl:m}]});
+ }
+ pcBusy=false;
+}
+// ajusta o SVG do fluxo ao tamanho do painel
+(function(){const svg=$("svg"),box=$("skbox"),gs=svg.querySelectorAll(":scope > g");
+ function fit(){const w=box.clientWidth,hh=box.clientHeight;if(!w||!hh)return;
+  const s=Math.min(w/900,hh/420),vw=w/s,vh=hh/s;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);
+  gs.forEach(g=>g.setAttribute("transform","translate("+(vw-900)/2+" "+(vh-420)/2+")"))}
+ addEventListener("resize",fit);document.addEventListener("fullscreenchange",fit);fit()})();
+// ===== Quem está com o painel aberto (servidor.ps1, rota /presence) =====
+const me={id:ls.get("fr-id")||(()=>{const v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls.set("fr-id",v);return v})(),name:ls.get("fr-name")||""};
+const ago=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?"há "+s+" s":s<3600?"há "+Math.round(s/60)+" min":"há "+Math.round(s/3600)+" h"};
+async function presTick(){
+ try{
+  const r=await fetch("/presence?id="+me.id+"&name="+encodeURIComponent(me.name)+"&view="+view,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=await r.json(),now=d.t,C=[].concat(d.clients||[]);
+  C.forEach(c=>c.on=!c.bye&&now-c.last<20000);
+  C.sort((a,b)=>(b.on-a.on)||(b.last-a.last));
+  const on=C.filter(c=>c.on).length,u=$("usc");
+  u.textContent=on+" online";u.style.color=on?"#2fd08a":"#7389b5";
+  const w=$("usr");w.replaceChildren();
+  C.slice(0,6).forEach(c=>{const row=h("div","rw"),s=h("s"),col=c.on?"#2fd08a":"#7389b5";
+   s.style.background=col+"55";s.style.borderColor=col;
+   row.append(s,h("span","",(c.name||c.host||c.ip)+(c.id===me.id?" (você)":"")),h("b","",c.ip),h("em","",c.on?(c.view==="pc"?"PC":"Links"):ago(now-c.last)));w.append(row)});
+  if(C.length>6)w.append(h("div","glc","+ "+(C.length-6)+" que saíram antes"));
+  const urls=[].concat(d.urls||[]);
+  $("usf").textContent=d.lan?(urls.length?"Outros PCs abrem: "+urls.join("  "):"Rede liberada"):"Só este PC consegue abrir. Para liberar a rede, rode “Liberar Rede.bat” como administrador."
+ }catch(e){$("usc").textContent=location.protocol==="file:"?"abra pelo .bat":"sem resposta";$("usc").style.color="#f0a043"}
+}
+$("usn").addEventListener("click",()=>{const v=prompt("Seu nome (aparece para quem está olhando o painel):",me.name);if(v!==null){me.name=v.trim().slice(0,30);ls.set("fr-name",me.name);presTick()}});
+addEventListener("pagehide",()=>{try{navigator.sendBeacon("/presence?id="+me.id+"&bye=1")}catch(e){}});
+setInterval(presTick,5000);presTick();
+switchView(view);tick();start();
+</script>
+</body>
+</html>

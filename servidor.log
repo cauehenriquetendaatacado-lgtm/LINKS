@@ -1,0 +1,1 @@
+2026-12-01T09:17:42 nao foi possivel abrir a porta 8080 (ja em uso?): Exceção ao chamar "Start" com "0" argumento(s): "Falha ao ouvir no prefixo 'http://localhost:8080/' porque ele está em conflito com um registro existente na máquina."
